@@ -1,0 +1,17 @@
+[Unit]
+Description=YDRIVE backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change the user and the folder to match your BeagleY-AI
+User=debian
+WorkingDirectory=/home/debian/ydrive-backend
+ExecStart=/usr/bin/node src/server.js
+Environment=NODE_ENV=production
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

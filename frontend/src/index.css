@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Bauhaus design tokens
+   Primary colours (red, yellow, blue) + black on warm paper.
+   Hard 2px black rules, no soft shadows, no rounded corners
+   (circles are the only curves).
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Jost Variable", Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+
+  --color-paper: #f3ecdc;
+  --color-paper-deep: #e6dcc4;
+  --color-ink: #111111;
+  --color-bau-red: #d9291c;
+  --color-bau-yellow: #f6b800;
+  --color-bau-blue: #1b4fb8;
+
+  --shadow-hard-sm: 3px 3px 0 0 #111111;
+  --shadow-hard: 6px 6px 0 0 #111111;
+  --shadow-hard-lg: 10px 10px 0 0 #111111;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-extrabold uppercase tracking-tight leading-none;
+  }
+
+  ::selection {
+    background: var(--color-bau-yellow);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--color-bau-blue);
+    outline-offset: 2px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .bg-dots {
+    background-image: radial-gradient(rgba(17, 17, 17, 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(17, 17, 17, 0.55) 0 2px,
+      transparent 2px 7px
+    );
+  }
+
+  .bg-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.28) 0 6px,
+      transparent 6px 12px
+    );
+  }
+}
+
+@keyframes bau-pop {
+  from {
+    opacity: 0;
+    transform: translate(-8px, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.animate-pop {
+  animation: bau-pop 160ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .animate-bounce,
+  .animate-spin {
+    animation: none !important;
+  }
+}
